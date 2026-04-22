@@ -8,7 +8,7 @@ This tool goes beyond basic PnL calculation by computing advanced quantitative m
 
 ### Overview
 
-The objective of this analysis is to identify how market sentiment impacts trader behavior and profitability. By correlating granular trade execution data with daily macro-sentiment classifications, this pipeline extracts actionable insights that can drive smarter, sentiment-adjusted trading strategies.
+The objective of this analysis is to identify how market sentiment impacts trader behavior and profitability. By correlating granular trade execution data with daily macro-sentiment classifications, this pipeline handles substantial volume, processing 211,224 historical trade executions (17 features) and correlating them against 2,644 days of macro market sentiment (5 features).
 
 ---
 

@@ -100,4 +100,29 @@ fig.update_layout(
 )
 
 fig.write_html('Results/Web3_quant_dashboard.html')
-print("Dashboard generated successfully. Open Results/Web3_quant_dashboard.html in your browser.")
+print("-"*25)
+print("Fear_greed_index:")
+print(f"Number of rows: {fgi.shape[0]}\nNumber of cols: {fgi.shape[1]}")
+print("-"*25)
+print("Historical Data:")
+print(f"Number of rows: {hl_trades.shape[0]}\nNumber of cols: {hl_trades.shape[1]}")
+
+print("-"*45)
+print(" 📈 EXECUTION SUMMARY")
+print("-"*45)
+print(f" Total Accounts Analyzed : {len(metrics)}")
+print(f" Total Trades Processed  : {metrics['trades'].sum():,}")
+print(f" Aggregate Net PnL       : ${metrics['net_pnl'].sum():,.2f}")
+
+top_trader = metrics.loc[metrics['net_pnl'].idxmax()]
+
+print("-"*45)
+print("🏆 TOP PERFORMING ACCOUNT")
+print("-" * 60)
+print(f" Account ID    : {top_trader['Account']}")
+print(f" Net Profit    : ${top_trader['net_pnl']:,.2f}")
+print(f" Win Rate      : {top_trader['win_rate']*100:.2f}%")
+print(f" Profit Factor : {top_trader['profit_factor']:.2f}")
+print(f" Max Drawdown  : ${top_trader['max_dd']:,.2f}")
+print("-"*60)
+print(" ✅ Success: Dashboard generated at 'Results/Web3_quant_dashboard.html'")
